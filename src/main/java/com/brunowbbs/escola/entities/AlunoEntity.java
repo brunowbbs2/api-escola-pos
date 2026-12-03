@@ -1,30 +1,30 @@
 package com.brunowbbs.escola.entities;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
+
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
-@Table(name = "alunos")
-@Setter
 @Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Table(name = "alunos")
 public class AlunoEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
-    private String id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-    @Column(length = 100)
     private String nome;
 
-    private String email;
-
-    private Integer idade;
+    @ManyToMany
+    @JoinTable(
+            name = "aluno_disciplina",
+            joinColumns = @JoinColumn(name="id_aluno"),
+            inverseJoinColumns = @JoinColumn(name="id_disciplina")
+    )
+    private Set<DisciplinaEntity> disciplinas = new HashSet<>();
 }
-
-
-// DTO - Data transfer object
